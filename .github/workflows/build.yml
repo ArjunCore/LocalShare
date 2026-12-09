@@ -22,12 +22,18 @@ jobs:
       - run: |
           sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' android/app/src/main/AndroidManifest.xml
       - run: flutter pub get
-      - name: Fix file_picker compileSdk
+      - name: Force compileSdk 36 for plugins
         run: |
-          for f in $(find "$HOME" -path "*file_picker-*/android/build.gradle" 2>/dev/null); do
-            sed -i -E 's/compileSdk(Version)?[ =]+[0-9]+/compileSdk 36/' "$f"
-            grep -n compileSdk "$f"
-          done
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/fix.gradle <<'EOF'
+          gradle.allprojects { p ->
+            p.afterEvaluate {
+              if (p.plugins.hasPlugin('com.android.library')) {
+                p.android.compileSdk = 36
+              }
+            }
+          }
+          EOF
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
