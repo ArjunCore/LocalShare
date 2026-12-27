@@ -1,0 +1,118 @@
+:root {
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  color: #13223e;
+  background: #f5f7fc;
+  --blue: #2658e9;
+  --text: #586984;
+  --border: #dee5f1;
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p {margin:0}
+[hidden],.defs {display:none!important}
+button,input {font:inherit;color:inherit}
+button,a {touch-action:manipulation}
+button {border:0;cursor:pointer;background:transparent;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0}
+button:focus-visible,a:focus-visible,input:focus {outline:3px solid #7da1ff;outline-offset:3px}
+button svg,.entry svg,.notice svg {width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,.brand,.badge,.notice,.divider,.row,.stats,.entry {display:flex;align-items:center}
+header {justify-content:space-between;padding:0 clamp(24px,5vw,88px);height:80px;background:white;border-bottom:1px solid #e5eaf4}
+.brand {font-weight:700;font-size:21px;letter-spacing:-.65px;gap:12px}
+.plain {color:#495c7a;border-radius:9px;padding:9px 12px;font-size:15px}
+.plain:hover,.square:hover,.secondary:hover {color:var(--blue);background:#eaf1ff}
+main {width:min(930px,92%);margin:clamp(36px,calc((100vh - 680px) / 2),144px) auto 24px}
+.card {display:grid;grid-template-columns:48fr 52fr;overflow:hidden;border-radius:26px;background:white;border:1px solid var(--border);box-shadow:0 18px 56px #1c43800d,0 3px 10px #1c438006;text-align:center}
+.intro,#panel {display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+.intro {background:radial-gradient(ellipse at 46% 36%,#f3f8ff44,#e3eeff99),linear-gradient(130deg,#f1f7ff,#e5edff);padding:40px 24px;min-height:510px}
+.badge {font-size:13px;background:#ffffffd9;color:#2751b6;padding:6px 14px;border-radius:24px;gap:9px;font-weight:600}
+.badge:before {content:"";background:#3971f8;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 4px #e6eeff}
+[data-phase="paired"] .badge {color:#08755e}
+[data-phase="paired"] .badge:before {background:#0ca680;box-shadow:0 0 0 4px #d6f8eb}
+.intro img {display:block;width:100%;max-width:356px;height:auto;margin:20px 0 6px}
+h1 {font-size:clamp(25px,3.3vw,32px);letter-spacing:-1.1px;line-height:1.2}
+p,.drop>span,.entry span,.stats,.row span {color:var(--text)}
+.intro p {margin:14px 0 0;max-width:300px;line-height:1.6}
+#disconnect {margin-top:12px;color:#254eae}
+#panel {padding:40px clamp(36px,5.2vw,62px)}
+h2 {font-size:25px;letter-spacing:-.65px;line-height:1.28}
+#panel p {font-size:15px;margin-top:7px}
+.qr {width:198px;max-width:100%;margin:22px auto 0;padding:4px;border:1px solid #d7dfed;border-radius:18px;box-shadow:0 3px 12px #21477a0a}
+canvas {display:block;width:100%;image-rendering:pixelated;border-radius:14px}
+.divider {gap:14px;width:100%;margin:23px 0 8px;font-size:13px;color:#677794}
+.divider:before,.divider:after {content:"";height:1px;flex:1;background:var(--border)}
+.row {width:100%;text-align:left;justify-content:space-between;gap:6px;padding:13px 0}
+.row+.row {border-top:1px solid #edf0f6;padding-bottom:0}
+p+.row {margin-top:24px}
+.row span,.entry span {display:block;font-size:13px}
+.row b,.row a {font-size:16px;overflow-wrap:anywhere;font-weight:600}
+.digits,.match,#code {font-variant-numeric:tabular-nums;letter-spacing:.16em}
+.row .digits {font-size:23px;font-weight:700;color:var(--blue)}
+.square {width:40px;height:40px;flex:none;background:#f3f6fc;border-radius:11px;color:#51637e}
+.notice {justify-content:center;gap:8px;color:#64738b;font-size:13px;margin:24px auto}
+.notice svg {width:17px;height:17px}
+#message {position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#13223e;color:white;padding:12px 18px;border-radius:12px;max-width:92vw;width:max-content;box-shadow:0 8px 20px #15285822}
+.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+form,.primary,.secondary,.drop,progress,.stats,.recent,.file {width:100%}
+.primary,.secondary {display:flex;align-items:center;justify-content:center;border-radius:12px;padding:13px;margin-top:18px;font-weight:600}
+.primary,.drop .primary {color:white;background:var(--blue);box-shadow:0 3px 6px #2453e21c}
+.primary:hover,.drop:hover .primary {background:#1548d8}
+.secondary {border:1px solid var(--border);margin-top:12px}
+.match,#code {display:block;text-align:center;font-size:34px;font-weight:700;background:#f3f7ff;color:var(--blue);border-radius:12px;padding:14px 8px;width:100%;margin:24px 0 12px}
+#code {border:1px solid #bdcef7;margin-top:10px}
+label {display:block;font-weight:600;text-align:left}
+.drop {flex-direction:column;gap:3px;border:2px dashed #b9cefc;border-radius:18px;padding:26px 12px;background:#f9fbff}
+.drop:hover,.drop.over {background:#edf4ff;border-color:var(--blue)}
+.drop strong,.file strong {font-size:20px;letter-spacing:-.45px}
+.drop>span {font-size:14px;font-weight:400}
+.drop .primary {font-weight:600;font-size:16px;padding:11px;width:min(100%,190px)}
+.tile,.drop .tile {display:inline-grid;place-items:center;border-radius:18px;width:58px;height:58px;background:#e4edff;color:var(--blue);margin-bottom:12px}
+.tile svg {width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#panel .hint {font-size:13px;margin-top:14px}
+.file {margin:26px 0 14px}
+.file strong {overflow-wrap:anywhere;display:block;max-height:145px;overflow:auto}
+#panel .where {margin:0 0 6px}
+progress {display:block;border:0;border-radius:10px;background:#edf2fc;height:10px;overflow:hidden;margin-top:14px;accent-color:var(--blue)}
+progress::-webkit-progress-bar {background:#edf2fc}
+progress::-webkit-progress-value {background:var(--blue);transition:width .25s}
+.stats {justify-content:space-between;margin:7px 0 12px;font-size:14px}
+.recent {margin-top:24px;text-align:left}
+h3 {font-weight:600;font-size:15px;margin-bottom:5px}
+.entry {gap:13px;padding:10px 0;border-top:1px solid var(--border)}
+.entry svg {color:#667ea6}
+.entry svg:last-child {color:#099371}
+.entry div {min-width:0;flex:1}
+.entry b {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:600}
+dialog {width:min(460px,92%);padding:30px;border:none;color:inherit;border-radius:22px}
+dialog::backdrop {background:#12244966}
+dialog p,li {font-size:15px;margin:10px 0;color:var(--text)}
+ol {padding-left:24px}
+@media(max-width:760px) {
+  header {height:65px;padding:0 15px 0 19px}
+  .brand {font-size:18px;gap:9px}
+  .brand svg {width:32px}
+  main {margin:22px auto;width:min(92%,480px)}
+  .card {display:block;border-radius:20px}
+  .intro {min-height:auto;padding:22px 20px}
+  .intro img {width:170px;margin:4px auto 0}
+  .intro p {font-size:14px;margin-top:7px;line-height:1.45}
+  .intro h1 {font-size:23px}
+  .badge {font-size:12px;padding:4px 12px}
+  #panel {padding:26px clamp(16px,6vw,32px)}
+  h2 {font-size:22px}
+  .notice {font-size:12px;margin-top:18px}
+  [data-phase="paired"] .intro,[data-phase="pending"] .intro {padding:17px}
+  [data-phase="paired"] img,[data-phase="pending"] img,[data-phase="paired"] #subtitle {display:none}
+  [data-phase="paired"] h1,[data-phase="pending"] h1 {margin-top:10px;font-size:21px}
+  #disconnect {padding:6px;margin-top:4px;font-size:14px}
+  .drop {padding:20px 10px}
+  .row b,.row a {font-size:14px}
+  .qr {margin-top:14px;width:176px}
+  .divider {margin:14px 0 0}
+  .match {margin-top:18px}
+}
+@media(max-height:740px) and (min-width:761px) {
+  main {margin:22px auto}
+  header {height:66px}
+  #panel {padding-top:26px;padding-bottom:26px}
+  .intro {min-height:450px}
+  .notice {margin:15px auto}
+}

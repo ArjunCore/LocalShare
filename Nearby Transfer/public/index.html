@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-role="ROLE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7fc">
+  <title>Nearby Transfer</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.7 2.7 0 1 1 4 2.4C12 12.2 12 12.7 12 13.6M12 17h.01"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 4v6h-6M4 20v-6h6M5 9a7.5 7.5 0 0 1 12.5-2L20 10M4 14l2.5 3A7.5 7.5 0 0 0 19 15"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z"/><path d="m9 11 2 2 4-4"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="receive" viewBox="0 0 24 24"><path d="M12 3v13M7 11l5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13q0 2-2 2H6q-2 0-2-2V4q0-2 2-2ZM13 2v6h6M8 13h7M8 17h5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  </svg>
+  <header>
+    <div class="brand">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="12" fill="#285bea"/>
+        <path d="M9 15h21l-6-6M31 25H10l6 6" fill="none" stroke="white" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>Nearby Transfer
+    </div>
+    <button class="plain" id="guide"><svg><use href="#help"/></svg>Help</button>
+  </header>
+  <main>
+    <div class="card" id="card">
+      <section class="intro">
+        <div class="badge" id="badge">Starting</div>
+        <img src="/devices.svg" alt="" width="356" height="229">
+        <h1 id="title">Nearby Transfer</h1>
+        <p id="subtitle">Connecting to Windows…</p>
+        <button class="plain" id="disconnect" hidden>Disconnect</button>
+      </section>
+      <section id="panel" aria-label="Transfer controls"></section>
+    </div>
+    <p class="notice"><svg><use href="#shield"/></svg>Unencrypted local transfer. Use trusted Wi-Fi only.</p>
+    <p id="message" role="alert" hidden></p>
+    <p id="announce" class="sr" role="status"></p>
+    <input id="picker" type="file" hidden>
+  </main>
+  <dialog>
+    <h2>How to transfer files</h2>
+    <ol>
+      <li>Connect both devices to the same trusted Wi-Fi. Leave the Windows server running.</li>
+      <li>Scan the QR code with your phone camera, or open the full HTTP address in Chrome and enter the six digits.</li>
+      <li>Check the four digits match on both screens. Approve the phone on Windows.</li>
+      <li>Choose one file on either device. Accept it on the other. Keep both pages open until it finishes.</li>
+    </ol>
+    <p>Look in <strong>Received</strong> beside the Windows launcher or check your phone’s browser downloads. Only open files you trust.</p>
+    <p>Can’t connect? Check the address and network. Guest Wi-Fi or a firewall may block access.</p>
+    <form method="dialog"><button class="primary">Got it</button></form>
+  </dialog>
+</body>
+</html>
